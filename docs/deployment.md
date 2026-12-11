@@ -1,7 +1,8 @@
 # Cloudflare Workers deployment
 
 FridayHacks targets Workers Static Assets, matching the current Automators and
-Decentralizers setups. GitHub Actions validates Jekyll builds only. Cloudflare
+Decentralizers setups. GitHub Actions validates Jekyll builds and checks discovery metadata.
+Jekyll excludes the CI dependency cache at `vendor/bundle` from its source. Cloudflare
 deployment, domain cutover, and persisted telemetry have not been verified.
 
 ## Build settings
@@ -67,7 +68,9 @@ On the assigned `workers.dev` preview:
 4. In Cloudflare Observability > Logs, locate invocations for `/` and both missing
    paths. Record the deployment SHA, timestamp, response statuses, and log evidence.
 
-Local builds cannot verify Cloudflare routing or persisted telemetry.
+Local builds cannot verify Cloudflare routing or persisted telemetry. After
+cutover, follow the [production discovery checks](discovery.md) on the canonical
+hostname to verify crawler access.
 
 ## Domain cutover and rollback
 

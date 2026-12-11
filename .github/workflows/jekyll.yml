@@ -28,3 +28,5 @@ jobs:
         run: bundle exec jekyll build
         env:
           JEKYLL_ENV: production
+      - name: Check discovery metadata
+        run: python3 tests/check_discovery.py _site

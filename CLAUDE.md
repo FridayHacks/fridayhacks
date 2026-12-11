@@ -11,6 +11,8 @@ At the start of every session, before working on this project, read:
 
 Before making technical decisions, check `~/Dev/swt/semakb/03-Decisions/` for applicable ADRs. Record durable discoveries and decisions in the relevant Semakb notes when completing work.
 
+Follow the shared repository and PR conventions in [AGENTS.md](AGENTS.md).
+
 ## Project Overview
 
 FridayHacks is a technical blog documenting software engineering projects, experiments, and tutorials. The site is built with Jekyll and configured for Cloudflare Workers Static Assets at https://www.fridayhacks.com.
@@ -174,6 +176,7 @@ Requires Ruby, Bundler, and `just`.
 
 ```bash
 just install    # Install Ruby dependencies
+just check      # Build and verify discovery metadata (requires Python 3)
 just run        # Serve at http://localhost:4000 with live reload
 just help       # Show available commands (also the default for just)
 ```
@@ -242,7 +245,8 @@ actual content updates. Missing preview images fall back to `social_image`.
 
 Jekyll generates `/sitemap.xml` and `/feed.xml`. `/robots.txt` permits crawling and
 advertises the sitemap; `/llms.txt` generates a guide and index of published posts.
-The latter is supplemental guidance, not a guarantee of AI search inclusion.
+See the [discovery guide](docs/discovery.md) for structured data, build checks,
+and production crawler verification.
 Set `sitemap: false` to exclude an HTML page from the sitemap and mark it noindex.
 
 ### _config.yml Key Settings
@@ -328,7 +332,7 @@ For example, record a new post in `CHANGELOG.md`:
 4. Add images to `/assets/img/slug/`
 5. Test locally with `make run`
 6. Update `CHANGELOG.md`
-7. Commit and push
+7. Leave changes ready for human review and commit
 
 ### Updating Site Configuration
 

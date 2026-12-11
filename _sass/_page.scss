@@ -75,7 +75,8 @@ body {
 		}
 	}
 
-	h2 {
+	h2,
+	.post-byline {
 		margin: 0;
 		@include font-rem(18);
 		text-transform: uppercase;
@@ -119,7 +120,8 @@ body {
 		}
 	}
 
-	h2 {
+	h2,
+	.post-byline {
 		margin: 0;
 		color: #fff;
 		text-transform: uppercase;

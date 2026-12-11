@@ -2,22 +2,18 @@
 {
   "@context": "https://schema.org",
   "@type": {% if page.layout == 'post' %}"BlogPosting"{% else %}"WebPage"{% endif %},
-  "@id": {{ canonical | jsonify }},
+  "@id": {% if page.layout == 'post' %}{{ canonical | append: '#article' | jsonify }}{% else %}{{ canonical | jsonify }}{% endif %},
   "url": {{ canonical | jsonify }},
   "name": {{ seo_title | jsonify | replace: '<', '\u003c' }},
   "description": {{ seo_description | jsonify | replace: '<', '\u003c' }},
   "inLanguage": "en",
   "image": {{ seo_image | jsonify }},
   "isPartOf": {
-    "@type": "WebSite",
-    "@id": {{ '/' | absolute_url | append: '#website' | jsonify }},
-    "url": {{ '/' | absolute_url | jsonify }},
-    "name": {{ site.title | jsonify }},
-    "description": {{ site.description | jsonify }}
+    "@id": {{ '/' | absolute_url | append: '#website' | jsonify }}
   }{% if page.layout == 'post' %},
   "headline": {{ page.title | jsonify | replace: '<', '\u003c' }},
   "datePublished": {{ page.date | date_to_xmlschema | jsonify }},
-  "dateModified": {{ page.modified | default: page.date | date_to_xmlschema | jsonify }},
+  {% if page.modified %}"dateModified": {{ page.modified | date_to_xmlschema | jsonify }},{% endif %}
   "mainEntityOfPage": {{ canonical | jsonify }},
   "author": {
     "@type": "Organization",
@@ -26,3 +22,15 @@
   }{% endif %}
 }
 </script>
+{% if page.url == '/' %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": {{ '/' | absolute_url | append: '#website' | jsonify }},
+  "url": {{ '/' | absolute_url | jsonify }},
+  "name": {{ site.title | jsonify }},
+  "description": {{ site.description | jsonify | replace: '<', '\u003c' }}
+}
+</script>
+{% endif %}

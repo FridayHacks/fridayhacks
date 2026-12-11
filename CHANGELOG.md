@@ -2,6 +2,20 @@
 
 All notable changes to FridayHacks are documented in this file.
 
+## 1.2.6 - 2026-12-11
+
+### Fixed
+- **GitHub Actions** - Excluded Bundler's dependency cache from Jekyll source discovery so gem templates cannot be mistaken for blog posts.
+
+## 1.2.5 - 2026-12-11
+
+### Changed
+- **Repository guidance** - Adopted Semaharness contributor conventions, streamlined the README, and organized documentation and discovery checks.
+- **Search and AI discovery** - Changed the homepage to linked article summaries, added visible bylines, and clarified website and article structured data.
+
+### Fixed
+- **Discovery output** - Escaped legacy titles in the article guide, omitted excluded articles, restored metadata for the ngrok article, and added production build validation to CI.
+
 ## 1.2.4 - 2026-11-14
 
 ### Changed
