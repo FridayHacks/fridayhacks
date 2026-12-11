@@ -1,7 +1,8 @@
 # Cloudflare Workers deployment
 
 FridayHacks targets Workers Static Assets, matching the current Automators and
-Decentralizers setups. GitHub Actions validates Jekyll builds only. Cloudflare
+Decentralizers setups. GitHub Actions validates Jekyll builds and checks discovery metadata.
+Jekyll excludes the CI dependency cache at `vendor/bundle` from its source. Cloudflare
 deployment, domain cutover, and persisted telemetry have not been verified.
 
 ## Build settings

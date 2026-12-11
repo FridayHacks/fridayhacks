@@ -67,6 +67,7 @@ kramdown:
 include:
   - .htaccess
 exclude:
+  - vendor/bundle # Bundler cache used by GitHub Actions
   - tools
   - tests
   - scripts
