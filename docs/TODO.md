@@ -55,7 +55,7 @@ Active tasks and improvements for the site.
 
 - [x] Add VERSION file (v1.0.0)
 - [x] Create docs/ folder structure
-- [x] Create ROADMAP.md
+- [x] Create roadmap.md
 - [x] Create TODO.md
 - [x] Create comprehensive CLAUDE.md
 - [x] Update About page with refined vision and current date

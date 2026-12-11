@@ -68,6 +68,9 @@ include:
   - .htaccess
 exclude:
   - tools
+  - tests
+  - scripts
+  - README.md
   - AGENTS.md
   - CLAUDE.md
   - CHANGELOG.md

@@ -67,7 +67,9 @@ On the assigned `workers.dev` preview:
 4. In Cloudflare Observability > Logs, locate invocations for `/` and both missing
    paths. Record the deployment SHA, timestamp, response statuses, and log evidence.
 
-Local builds cannot verify Cloudflare routing or persisted telemetry.
+Local builds cannot verify Cloudflare routing or persisted telemetry. After
+cutover, follow the [production discovery checks](discovery.md) on the canonical
+hostname to verify crawler access.
 
 ## Domain cutover and rollback
 
